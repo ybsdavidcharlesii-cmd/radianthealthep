@@ -810,6 +810,66 @@ p { margin: 0 0 var(--s2); color: var(--ink-soft); }
   .blog-post-body { padding: var(--s4) var(--s3); }
 }
 
+/* Holiday edition (December) */
+.blog-post ul { margin: 0 0 var(--s3); padding-left: 1.25rem; }
+.blog-post li { margin-bottom: 6px; font-size: 1.05rem; line-height: 1.65; }
+
+.blog-post--holiday {
+  --holiday-red: #d71920;
+  --holiday-red-dark: #a80f15;
+  --holiday-green: #1b8a3c;
+  --holiday-green-dark: #0f5c26;
+  --holiday-green-100: #e8f5ec;
+  border: 2px solid var(--holiday-red);
+}
+.holiday-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 150px;
+  background:
+    repeating-linear-gradient(135deg, rgba(255,255,255,0.14) 0 14px, transparent 14px 28px),
+    linear-gradient(135deg, var(--holiday-red) 0%, var(--holiday-red-dark) 100%);
+  border-bottom: 8px solid var(--holiday-green);
+  box-shadow: inset 0 -4px 0 #fff;
+}
+.holiday-banner-title {
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 5vw, 2.9rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.25);
+}
+.blog-post--holiday .blog-meta { color: var(--holiday-red); }
+.blog-post--holiday h2 { color: var(--holiday-red-dark); }
+.blog-post--holiday h3 { color: var(--holiday-green-dark); }
+.blog-post--holiday li::marker { color: var(--holiday-red); }
+.blog-post--holiday .blog-callout {
+  background: var(--holiday-green-100);
+  border-left-color: var(--holiday-green);
+}
+.blog-post--holiday .blog-sign {
+  color: var(--holiday-green-dark);
+  border-top-color: var(--holiday-red);
+}
+.holiday-cta {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 8px 18px;
+  background: var(--holiday-red);
+  color: #fff;
+  border-radius: var(--r-full);
+  font-weight: 600;
+  text-decoration: none;
+}
+.holiday-cta:hover { background: var(--holiday-red-dark); }
+
+@media (max-width: 640px) {
+  .holiday-banner { height: 110px; }
+}
+
 /* ---------- FAQ accordion ---------- */
 .faq-section { padding-block: var(--s8); }
 

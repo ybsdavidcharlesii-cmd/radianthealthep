@@ -1,0 +1,52 @@
+/* December holiday decorations (see js/holiday.js). Safe to delete in January. */
+.xmas-host { position: relative; overflow: hidden; }
+.site-footer.xmas-host { overflow: visible; }
+
+.xmas-char { position: absolute; pointer-events: none; z-index: 2; filter: drop-shadow(0 4px 6px rgba(0,0,0,.18)); }
+.xmas-char svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* hero */
+.xmas-host > .xmas-snowman { right: 4%; bottom: 0; width: 110px; }
+.xmas-host > .xmas-tree { left: 3%; bottom: 0; width: 80px; }
+.cta > .xmas-gingerbread { right: 6%; bottom: 14px; width: 62px; }
+
+/* footer: reindeer sits on top edge of footer */
+.site-footer > .xmas-reindeer { left: 6%; top: -88px; width: 140px; }
+.site-footer > .xmas-footer-penguin { right: 6%; top: -88px; width: 72px; }
+
+/* gentle animations */
+@keyframes xmas-bob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-6px) rotate(2deg); } }
+@keyframes xmas-wiggle { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+@keyframes xmas-trot { 0%,100% { transform: translateX(0); } 50% { transform: translateX(min(60vw, 520px)); } }
+@keyframes xmas-flip { 0%,49% { scale: 1 1; } 50%,100% { scale: -1 1; } }
+.xmas-bob { animation: xmas-bob 3.2s ease-in-out infinite; transform-origin: bottom center; }
+.xmas-wiggle { animation: xmas-wiggle 1.6s ease-in-out infinite; transform-origin: bottom center; }
+.xmas-trot { animation: xmas-trot 28s ease-in-out infinite; }
+.xmas-trot svg { animation: xmas-bob .7s ease-in-out infinite; }
+
+/* snow */
+.xmas-snow { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
+.xmas-snow span {
+  position: absolute; top: -20px; border-radius: 50%;
+  background: #fff; box-shadow: 0 0 6px rgba(120,160,190,.6), 0 0 0 1px rgba(160,190,210,.35);
+  animation-name: xmas-fall; animation-timing-function: linear; animation-iteration-count: infinite;
+}
+@keyframes xmas-fall {
+  from { transform: translate3d(0,-20px,0); }
+  to   { transform: translate3d(var(--drift,0), 105vh, 0); }
+}
+
+/* festive touches on existing elements */
+.xmas .site-header { border-bottom: 3px solid #d71920; box-shadow: 0 3px 0 #fff, 0 6px 0 #1b8a3c; }
+
+@media (max-width: 640px) {
+  .xmas-host > .xmas-snowman { width: 72px; right: 2%; }
+  .xmas-host > .xmas-tree { width: 50px; left: 2%; }
+  .cta > .xmas-gingerbread { width: 44px; right: 3%; bottom: 8px; }
+  .site-footer > .xmas-reindeer { width: 96px; top: -60px; }
+  .site-footer > .xmas-footer-penguin { width: 50px; top: -60px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xmas-bob, .xmas-wiggle, .xmas-trot, .xmas-trot svg { animation: none; }
+  .xmas-snow { display: none; }
+}
