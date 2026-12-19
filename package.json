@@ -1,0 +1,9 @@
+{
+  "name": "radiant-health-site",
+  "private": true,
+  "description": "Radiant Health and Wellness marketing site (static) plus a small chat API route",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.23.0"
+  }
+}

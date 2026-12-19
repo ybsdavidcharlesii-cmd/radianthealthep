@@ -49,3 +49,10 @@ npx vercel --prod # production deploy
 - Fax: 609-710-7674
 - Email: care@radianthealthnp.org
 - Opening: September 1st
+
+## Chat assistant
+
+- `api/chat.js` — Vercel serverless function that calls the Claude API (`GET` reports whether chat is enabled, `POST` answers a question).
+- `api/_knowledge.js` — the system prompt and every fact the bot may state. Update it whenever hours, insurance, or services change on the site.
+- `js/chat.js` + `css/chat.css` — the floating widget. It stays hidden until `/api/chat` reports it is enabled.
+- Set `ANTHROPIC_API_KEY` in Vercel (Project Settings, Environment Variables) and redeploy to turn it on. Optional: `CHAT_MODEL` (default `claude-opus-5-5`).
